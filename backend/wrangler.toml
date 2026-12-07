@@ -3,7 +3,7 @@ main = "src/index.js"
 compatibility_date = "2026-01-01"
 
 [vars]
-ALLOWED_ORIGIN = "*"
+ALLOWED_ORIGIN = "https://gotiny-frontend.vercel.app"
 PUBLIC_BASE_URL = ""
 RATE_LIMIT_MAX = "30"
 
