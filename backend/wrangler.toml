@@ -1,0 +1,14 @@
+name = "gotiny-api"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+ALLOWED_ORIGIN = "*"
+PUBLIC_BASE_URL = ""
+RATE_LIMIT_MAX = "30"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "gotiny-db"
+database_id = "cf7085a3-6be9-4698-a87e-fc667dfbd4f2"
+
