@@ -240,22 +240,50 @@
     inset 0 1px 0 rgb(255 244 224 / 0.08);
   color: var(--ink-control);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  animation: gotiny-panel-in 0.35s var(--ease-settle) both;
 }
 
 .gotiny-panel[hidden] {
   display: none;
 }
 
-@keyframes gotiny-panel-in {
+.gotiny-panel[data-morphing="true"] {
+  box-sizing: border-box;
+  overflow: hidden;
+  animation: gotiny-panel-morph 1.6s cubic-bezier(0.35, 0.15, 0.25, 1) both;
+}
+
+.gotiny-panel[data-morphing="true"] > * {
+  animation: gotiny-panel-content-in 1.6s cubic-bezier(0.35, 0.15, 0.25, 1) both;
+}
+
+@keyframes gotiny-panel-morph {
   from {
-    opacity: 0;
-    transform: translate(-50%, calc(-50% + 10px)) scale(0.98);
+    left: var(--gotiny-morph-from-x);
+    top: var(--gotiny-morph-from-y);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    opacity: 0.75;
   }
 
   to {
+    left: 50%;
+    top: 50%;
+    width: var(--gotiny-morph-to-w);
+    height: var(--gotiny-morph-to-h);
+    border-radius: 1rem;
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes gotiny-panel-content-in {
+  0%,
+  68% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
   }
 }
 
@@ -473,6 +501,8 @@
 @media (prefers-reduced-motion: reduce) {
 
   .gotiny-panel,
+  .gotiny-panel[data-morphing="true"],
+  .gotiny-panel[data-morphing="true"] > *,
   .gotiny-head-hotspot::before {
     animation: none;
   }

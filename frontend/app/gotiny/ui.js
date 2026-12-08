@@ -81,9 +81,22 @@ export const mountGoTinyUI = ({ store, onDisableMic }) => {
         root.dataset.gotinyPanel = showPanel ? "open" : "closed";
         renderResult();
     };
+    const clearMorph = () => {
+        delete panel.dataset.morphing;
+        panel.style.removeProperty("--gotiny-morph-from-x");
+        panel.style.removeProperty("--gotiny-morph-from-y");
+        panel.style.removeProperty("--gotiny-morph-to-w");
+        panel.style.removeProperty("--gotiny-morph-to-h");
+    };
+    panel.addEventListener("animationend", (event) => {
+        if (event.animationName === "gotiny-panel-morph") {
+            clearMorph();
+        }
+    });
     modeToggle.addEventListener("click", () => {
         if (mode === "interactive") {
             mode = "simple";
+            clearMorph();
             onDisableMic();
             render(store.get());
             window.setTimeout(() => urlInput.focus({ preventScroll: true }), 60);
@@ -96,18 +109,30 @@ export const mountGoTinyUI = ({ store, onDisableMic }) => {
     headHotspot.addEventListener("click", () => {
         if (mode !== "interactive")
             return;
+        const headRect = headHotspot.getBoundingClientRect();
+        const headCenterX = headRect.left + headRect.width / 2;
+        const headCenterY = headRect.top + headRect.height / 2;
+        clearMorph();
         panelOpenInInteractive = true;
         render(store.get());
+        const panelRect = panel.getBoundingClientRect();
+        panel.style.setProperty("--gotiny-morph-from-x", `${headCenterX.toFixed(1)}px`);
+        panel.style.setProperty("--gotiny-morph-from-y", `${headCenterY.toFixed(1)}px`);
+        panel.style.setProperty("--gotiny-morph-to-w", `${panelRect.width.toFixed(1)}px`);
+        panel.style.setProperty("--gotiny-morph-to-h", `${panelRect.height.toFixed(1)}px`);
+        panel.dataset.morphing = "true";
         window.setTimeout(() => urlInput.focus({ preventScroll: true }), 120);
     });
     panelClose.addEventListener("click", () => {
         if (mode !== "interactive")
             return;
         panelOpenInInteractive = false;
+        clearMorph();
         render(store.get());
     });
     store.onRegrow(() => {
         panelOpenInInteractive = false;
+        clearMorph();
     });
     store.subscribe(render);
     form.addEventListener("submit", async (event) => {
